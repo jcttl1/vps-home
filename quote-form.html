@@ -331,9 +331,10 @@
         <div class="field-hint">Only if this is for a business. Otherwise leave blank.</div>
       </div>
       <div class="field-group">
-        <label>Location / Address</label>
-        <input type="text" id="rq_address" placeholder="City, State or full address">
+        <label>Location / Address <span class="required">*</span></label>
+        <input type="text" id="rq_address" placeholder="City, State or full address" required>
         <div class="field-hint">Your city and state (or full address) so we know where you are.</div>
+        <span class="error-msg">Please enter your location or address</span>
       </div>
     </div>
   </div>
@@ -687,6 +688,7 @@
       { id: 'rq_lastName', type: 'input' },
       { id: 'rq_email', type: 'email' },
       { id: 'rq_phone', type: 'input' },
+      { id: 'rq_address', type: 'input' },
       { id: 'rq_intendedUse', type: 'select' },
     ];
     required.forEach(f => {
