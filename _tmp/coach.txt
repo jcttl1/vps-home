@@ -1,0 +1,650 @@
+<div id="vpsCoach">
+<style>
+#vpsCoach{--vc-ink:#0B0D0B;--vc-panel:#12150F;--vc-panel2:#171B14;--vc-line:rgba(255,255,255,.10);--vc-tx:#F4F6F2;--vc-dim:#BAC2B5;--vc-g:#7DC242;--vc-g2:#8FD94E;--vc-g3:#9CE85B;background:var(--vc-ink);color:var(--vc-tx);font-family:'Saira',system-ui,-apple-system,sans-serif;display:block;overflow-x:hidden}
+#vpsCoach *,#vpsCoach *::before,#vpsCoach *::after{box-sizing:border-box}
+#vpsCoach .vc-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+#vpsCoach h1,#vpsCoach h2,#vpsCoach h3,#vpsCoach h4{font-family:'Rajdhani','Saira',sans-serif;margin:0;color:var(--vc-tx);line-height:1.05}
+#vpsCoach p{margin:0;color:var(--vc-dim);line-height:1.65}
+#vpsCoach a{color:var(--vc-g2);text-decoration:none}
+#vpsCoach .vc-kicker{font-family:'Rajdhani','Saira',sans-serif;font-size:17px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--vc-g2);margin:0 0 14px}
+#vpsCoach .vc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Rajdhani','Saira',sans-serif;font-weight:700;font-size:19px;letter-spacing:.12em;text-transform:uppercase;padding:17px 34px;border-radius:6px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,filter .15s ease;text-align:center}
+#vpsCoach .vc-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#vpsCoach .vc-btn-primary{background:linear-gradient(100deg,#7DC242 0%,#8FD94E 58%,#9CE85B 100%);color:#0A0F06}
+#vpsCoach .vc-btn-ghost{background:transparent;color:var(--vc-tx);border-color:rgba(255,255,255,.28)}
+#vpsCoach .vc-btn-ghost:hover{border-color:var(--vc-g2);color:var(--vc-g2)}
+#vpsCoach .vc-btn-dark{background:#0B0D0B;color:#F4F6F2}
+
+/* HERO */
+#vpsCoach .vc-hero{position:relative;padding:110px 0 96px;isolation:isolate}
+#vpsCoach .vc-hero-bg{position:absolute;inset:0;background-image:url('https://cdn.shopify.com/s/files/1/0856/1331/4338/files/VERO_Motion_Studio_Shoot-39.webp?v=1754226422');background-size:cover;background-position:center;z-index:-2}
+#vpsCoach .vc-hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,11,.96) 0%,rgba(11,13,11,.88) 46%,rgba(11,13,11,.55) 100%);z-index:-1}
+#vpsCoach .vc-hero-inner{max-width:760px}
+#vpsCoach .vc-hero h1{font-size:clamp(2.9rem,6vw,4.7rem);font-weight:700;letter-spacing:-.01em;text-transform:uppercase}
+#vpsCoach .vc-hero h1 em{font-style:normal;color:var(--vc-g2)}
+#vpsCoach .vc-hero-sub{font-size:clamp(1.05rem,1.6vw,1.22rem);margin-top:22px;max-width:620px}
+#vpsCoach .vc-hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+#vpsCoach .vc-hero-note{margin-top:26px;font-size:.95rem;color:var(--vc-dim);display:flex;flex-wrap:wrap;gap:8px 20px}
+#vpsCoach .vc-hero-note span{display:inline-flex;align-items:center;gap:8px}
+#vpsCoach .vc-tick{width:16px;height:16px;flex:0 0 16px;color:var(--vc-g2)}
+
+/* STEP BAND */
+#vpsCoach .vc-steps{background:linear-gradient(100deg,#7DC242 0%,#8FD94E 58%,#9CE85B 100%);padding:46px 0}
+#vpsCoach .vc-steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+#vpsCoach .vc-step-n{font-family:'Rajdhani','Saira',sans-serif;font-size:15px;font-weight:700;letter-spacing:.18em;color:#14260B;opacity:.72;margin-bottom:6px}
+#vpsCoach .vc-step h3{font-size:1.6rem;font-weight:700;color:#0A0F06;text-transform:uppercase;letter-spacing:.01em}
+#vpsCoach .vc-step p{color:#123005;font-size:1rem;margin-top:8px;font-weight:500}
+
+/* SECTIONS */
+#vpsCoach .vc-section{padding:88px 0;border-top:1px solid var(--vc-line)}
+#vpsCoach .vc-section h2{font-size:clamp(2.1rem,4vw,3.1rem);font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
+#vpsCoach .vc-section-sub{margin-top:16px;max-width:680px;font-size:1.05rem}
+#vpsCoach .vc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+#vpsCoach .vc-card{background:var(--vc-panel);border:1px solid var(--vc-line);border-radius:10px;padding:26px 22px}
+#vpsCoach .vc-card h3{font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:10px}
+#vpsCoach .vc-card p{font-size:.96rem}
+#vpsCoach .vc-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+#vpsCoach .vc-chip{border:1px solid var(--vc-line);background:var(--vc-panel);border-radius:999px;padding:11px 20px;font-family:'Rajdhani','Saira',sans-serif;font-weight:600;font-size:1.02rem;letter-spacing:.05em;text-transform:uppercase;color:var(--vc-tx)}
+#vpsCoach .vc-chip strong{color:var(--vc-g2);font-weight:700}
+#vpsCoach .vc-split{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+#vpsCoach .vc-split img{width:100%;border-radius:12px;display:block;border:1px solid var(--vc-line)}
+
+/* FORM */
+#vpsCoach .vc-form-wrap{padding:88px 0 96px;border-top:1px solid var(--vc-line);background:radial-gradient(1100px 480px at 50% -10%,rgba(124,193,66,.10),transparent 70%)}
+#vpsCoach .vc-form-head{text-align:center;max-width:720px;margin:0 auto 40px}
+#vpsCoach .vc-form-head h2{font-size:clamp(2.1rem,4vw,3.1rem);font-weight:700;text-transform:uppercase}
+#vpsCoach .vc-form-head p{margin-top:14px;font-size:1.05rem}
+#vpsCoach .vc-form{max-width:900px;margin:0 auto;background:var(--vc-panel);border:1px solid var(--vc-line);border-radius:14px;padding:38px 34px 34px;position:relative}
+#vpsCoach .vc-fs{margin-bottom:34px}
+#vpsCoach .vc-fs-title{font-family:'Rajdhani','Saira',sans-serif;font-size:1.28rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vc-g2);padding-bottom:12px;margin-bottom:22px;border-bottom:1px solid var(--vc-line)}
+#vpsCoach .vc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#vpsCoach .vc-grid.full{grid-template-columns:1fr}
+#vpsCoach .vc-fg{display:flex;flex-direction:column;margin-bottom:18px}
+#vpsCoach .vc-fg:last-child{margin-bottom:0}
+#vpsCoach .vc-fg label{font-family:'Rajdhani','Saira',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--vc-tx);margin-bottom:8px}
+#vpsCoach .vc-req{color:var(--vc-g2)}
+#vpsCoach .vc-fg input,#vpsCoach .vc-fg select,#vpsCoach .vc-fg textarea{width:100%;background:#0E120D;border:1px solid var(--vc-line);border-radius:7px;color:var(--vc-tx);font-family:'Saira',system-ui,sans-serif;font-size:1rem;padding:14px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease;-webkit-appearance:none;appearance:none}
+#vpsCoach .vc-fg select{background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FD94E' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+#vpsCoach .vc-fg select option{background:#0E120D;color:var(--vc-tx)}
+#vpsCoach .vc-fg textarea{min-height:130px;resize:vertical}
+#vpsCoach .vc-fg input:focus,#vpsCoach .vc-fg select:focus,#vpsCoach .vc-fg textarea:focus{border-color:var(--vc-g);box-shadow:0 0 0 3px rgba(124,193,66,.16)}
+#vpsCoach .vc-fg input::placeholder,#vpsCoach .vc-fg textarea::placeholder{color:#6f7a6b}
+#vpsCoach .vc-hint{font-size:.86rem;color:#8b958a;margin-top:7px;line-height:1.5}
+#vpsCoach .vc-check{display:flex;align-items:flex-start;gap:12px;background:var(--vc-panel2);border:1px solid var(--vc-line);border-radius:8px;padding:15px 16px;margin-bottom:12px;cursor:pointer}
+#vpsCoach .vc-check input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:#7DC242;cursor:pointer}
+#vpsCoach .vc-check span{font-size:.96rem;color:var(--vc-dim);line-height:1.55}
+#vpsCoach .vc-error{display:none;background:rgba(220,60,50,.12);border:1px solid rgba(220,60,50,.45);color:#ffb3ad;border-radius:8px;padding:14px 16px;margin-bottom:22px;font-size:.96rem}
+#vpsCoach .vc-error.show{display:block}
+#vpsCoach .vc-submit{margin-top:30px;text-align:center}
+#vpsCoach .vc-submit .vc-btn{width:100%;max-width:420px;font-size:20px}
+#vpsCoach .vc-submit-note{margin-top:14px;font-size:.9rem;color:#8b958a}
+#vpsCoach .vc-spinner{width:17px;height:17px;border:2.5px solid rgba(10,15,6,.3);border-top-color:#0A0F06;border-radius:50%;display:inline-block;animation:vcSpin .7s linear infinite}
+@keyframes vcSpin{to{transform:rotate(360deg)}}
+#vpsCoach .vc-success{display:none;position:absolute;inset:0;background:var(--vc-panel);border-radius:14px;z-index:5;padding:56px 34px;text-align:center;flex-direction:column;align-items:center;justify-content:center}
+#vpsCoach .vc-success.show{display:flex}
+#vpsCoach .vc-success-mark{width:76px;height:76px;border-radius:50%;background:linear-gradient(100deg,#7DC242,#9CE85B);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+#vpsCoach .vc-success h3{font-size:2.1rem;font-weight:700;text-transform:uppercase}
+#vpsCoach .vc-success p{margin-top:14px;max-width:520px;font-size:1.02rem}
+#vpsCoach .vc-success-ref{margin-top:22px;font-family:'Rajdhani','Saira',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.14em;color:var(--vc-g2);border:1px dashed rgba(143,217,78,.5);border-radius:8px;padding:12px 22px}
+
+/* FAQ */
+#vpsCoach .vc-faq{max-width:860px;margin:40px auto 0}
+#vpsCoach .vc-faq-item{border-bottom:1px solid var(--vc-line);padding:24px 0}
+#vpsCoach .vc-faq-item h3{font-size:1.34rem;font-weight:700;margin-bottom:10px}
+#vpsCoach .vc-faq-item p{font-size:1rem}
+
+/* CTA */
+#vpsCoach .vc-cta{background:linear-gradient(100deg,#7DC242 0%,#8FD94E 58%,#9CE85B 100%);padding:64px 0;text-align:center}
+#vpsCoach .vc-cta h2{color:#0A0F06;font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;text-transform:uppercase}
+#vpsCoach .vc-cta p{color:#123005;margin-top:14px;font-size:1.08rem;font-weight:500}
+#vpsCoach .vc-cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+
+@media(max-width:960px){
+#vpsCoach .vc-cards{grid-template-columns:repeat(2,1fr)}
+#vpsCoach .vc-steps-grid{grid-template-columns:1fr;gap:26px}
+#vpsCoach .vc-split{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:640px){
+#vpsCoach .vc-hero{padding:80px 0 66px}
+#vpsCoach .vc-hero-scrim{background:linear-gradient(180deg,rgba(11,13,11,.90) 0%,rgba(11,13,11,.95) 60%,rgba(11,13,11,.98) 100%)}
+#vpsCoach .vc-section,#vpsCoach .vc-form-wrap{padding:60px 0}
+#vpsCoach .vc-cards{grid-template-columns:1fr}
+#vpsCoach .vc-grid{grid-template-columns:1fr}
+#vpsCoach .vc-form{padding:26px 18px}
+#vpsCoach .vc-btn{width:100%}
+}
+
+/* ── Storefront-context corrections ──
+   The live theme sets the root font-size to 14px and colors bare <span>
+   elements, so body type is locked in px here and span colors are explicit. */
+#vpsCoach .vc-hero h1{font-size:clamp(42px,6vw,72px)}
+#vpsCoach .vc-hero-sub{font-size:clamp(17px,1.6vw,20px)}
+#vpsCoach .vc-hero-note{font-size:15px}
+#vpsCoach .vc-hero-note span{color:var(--vc-dim)}
+#vpsCoach .vc-kicker{font-size:17px}
+#vpsCoach .vc-section h2,#vpsCoach .vc-form-head h2{font-size:clamp(32px,4vw,48px)}
+#vpsCoach .vc-section-sub{font-size:17px}
+#vpsCoach .vc-card h3{font-size:20px}
+#vpsCoach .vc-card p{font-size:15.5px}
+#vpsCoach .vc-chip{font-size:16px}
+#vpsCoach .vc-step-n{font-size:14px}
+#vpsCoach .vc-step h3{font-size:25px}
+#vpsCoach .vc-step p{font-size:16px}
+#vpsCoach .vc-form-head p{font-size:17px}
+#vpsCoach .vc-fs-title{font-size:19px}
+#vpsCoach .vc-fg label{font-size:15px}
+#vpsCoach .vc-fg input,#vpsCoach .vc-fg select,#vpsCoach .vc-fg textarea{font-size:16px}
+#vpsCoach .vc-hint{font-size:13.5px}
+#vpsCoach .vc-check span{font-size:15.5px;color:var(--vc-dim)}
+#vpsCoach .vc-req{color:var(--vc-g2)}
+#vpsCoach .vc-error{font-size:15.5px}
+#vpsCoach .vc-submit-note{font-size:14.5px}
+#vpsCoach .vc-success h3{font-size:34px}
+#vpsCoach .vc-success p{font-size:16.5px}
+#vpsCoach .vc-success-ref{font-size:18px}
+#vpsCoach .vc-faq-item h3{font-size:21px}
+#vpsCoach .vc-faq-item p{font-size:16px}
+#vpsCoach .vc-cta h2{font-size:clamp(30px,3.8vw,44px)}
+#vpsCoach .vc-cta p{font-size:17px}
+/* The theme ships `select option{color:#000!important}` and only un-does it for
+   `#vpsPage`, so our dropdown options need !important to stay readable. */
+#vpsCoach .vc-fg select{color:#F4F6F2!important}
+#vpsCoach .vc-fg select option,#vpsCoach .vc-fg select optgroup{background:#0E120D!important;color:#F4F6F2!important}
+#vpsCoach .vc-fg select option:disabled{color:#8F978A!important}
+</style>
+
+<!-- HERO -->
+<section class="vc-hero">
+<div class="vc-hero-bg"></div>
+<div class="vc-hero-scrim"></div>
+<div class="vc-wrap vc-hero-inner">
+<div class="vc-kicker">Velocity Pro Sims Referral Program</div>
+<h1>Refer a driver.<br><em>Get paid on the build.</em>
+</h1>
+<p class="vc-hero-sub">You already know which of your drivers is ready for a simulator. Register them here and we take it from there — we quote, build, deliver and support the rig, and you earn a commission when it closes.</p>
+<div class="vc-hero-ctas">
+<a href="#register" class="vc-btn vc-btn-primary">Register a Lead</a>
+<a href="tel:+19542966197" class="vc-btn vc-btn-ghost">Call (954) 296-6197</a>
+</div>
+<div class="vc-hero-note">
+<span><svg class="vc-tick" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg> Free to join</span>
+<span><svg class="vc-tick" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg> No quotas, no contracts</span>
+<span><svg class="vc-tick" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg> Takes about a minute</span>
+</div>
+</div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="vc-steps">
+<div class="vc-wrap vc-steps-grid">
+<div class="vc-step">
+<div class="vc-step-n">STEP 01</div>
+<h3>Register the lead</h3>
+<p>One short form. Your info, your driver's info, what they're after.</p>
+</div>
+<div class="vc-step">
+<div class="vc-step-n">STEP 02</div>
+<h3>We take it from here</h3>
+<p>We reach out, spec the rig, quote it, build it and deliver it. You don't sell anything.</p>
+</div>
+<div class="vc-step">
+<div class="vc-step-n">STEP 03</div>
+<h3>You get paid</h3>
+<p>Commission on every referred build that closes and is paid in full.</p>
+</div>
+</div>
+</section>
+
+<!-- WHY -->
+<section class="vc-section" id="why">
+<div class="vc-wrap">
+<div class="vc-kicker">Why send them to us</div>
+<h2>Your name is on the recommendation. We don't waste it.</h2>
+<p class="vc-section-sub">Velocity Pro Sims builds racing simulators in-house in Daytona Beach, Florida — from a driver's first home rig to full team training setups. Your driver gets a machine that's actually built, tuned and supported, not a box of parts on a pallet.</p>
+<div class="vc-cards">
+<div class="vc-card">
+<h3>Built in our shop</h3>
+<p>Assembled, wired, tuned and tested in Daytona Beach before it ever ships. We're a build shop, not a drop-shipper.</p>
+</div>
+<div class="vc-card">
+<h3>The real brands</h3>
+<p>Fanatec, Simagic, MOZA, Sim-Lab and the rest of the hardware your drivers already ask you about by name.</p>
+</div>
+<div class="vc-card">
+<h3>Turnkey delivery</h3>
+<p>Delivered, set up and dialed in — software, seat position, force feedback and all. They sit down and drive.</p>
+</div>
+<div class="vc-card">
+<h3>Any level, any budget</h3>
+<p>Entry rigs through motion platforms and multi-sim training rooms. Nobody gets talked into more than they need.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHO -->
+<section class="vc-section" id="who">
+<div class="vc-wrap vc-split">
+<div>
+<div class="vc-kicker">Who this is for</div>
+<h2>If drivers listen to you, this program is for you.</h2>
+<p class="vc-section-sub">You don't need a storefront, a license or a sales background. If someone in your orbit is talking about getting a simulator, register them — that's the whole job.</p>
+<div class="vc-chips">
+<div class="vc-chip">
+<strong>Driver coaches</strong> &amp; instructors</div>
+<div class="vc-chip">
+<strong>Race teams</strong> &amp; race shops</div>
+<div class="vc-chip">
+<strong>Karting</strong> facilities</div>
+<div class="vc-chip">
+<strong>Performance</strong> trainers</div>
+<div class="vc-chip">
+<strong>Creators</strong> &amp; media</div>
+<div class="vc-chip">Past <strong>VPS customers</strong>
+</div>
+</div>
+</div>
+<div><img src="https://cdn.shopify.com/s/files/1/0856/1331/4338/files/AC9I5713_82f86333-a760-479d-9974-ae3800c2e47d.jpg?v=1785611615" alt="Velocity Pro Sims racing simulator build" loading="lazy"></div>
+</div>
+</section>
+
+<!-- FORM -->
+<section class="vc-form-wrap" id="register">
+<div class="vc-wrap">
+<div class="vc-form-head">
+<div class="vc-kicker">Register a lead</div>
+<h2>Send us the driver</h2>
+<p>Two minutes, one form. We'll confirm your commission terms directly with you when we reach out — it scales with the size of the build.</p>
+</div>
+
+<form class="vc-form" id="vcForm" novalidate>
+<div class="vc-error" id="vcError"></div>
+
+<div class="vc-fs">
+<div class="vc-fs-title">1. About you</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Your name <span class="vc-req">*</span></label><input type="text" id="vcName" name="vcName" autocomplete="name">
+</div>
+<div class="vc-fg">
+<label>Business / team name</label><input type="text" id="vcBusiness" name="vcBusiness" placeholder="Optional">
+</div>
+</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Your email <span class="vc-req">*</span></label><input type="email" id="vcEmail" name="vcEmail" autocomplete="email">
+</div>
+<div class="vc-fg">
+<label>Your phone <span class="vc-req">*</span></label><input type="tel" id="vcPhone" name="vcPhone" autocomplete="tel">
+</div>
+</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>What you do <span class="vc-req">*</span></label>
+<select id="vcRole" name="vcRole">
+<option value="">Select one...</option>
+<option value="Driver coach / instructor">Driver coach / instructor</option>
+<option value="Race team">Race team</option>
+<option value="Race shop">Race shop</option>
+<option value="Karting facility">Karting facility</option>
+<option value="Performance / fitness trainer">Performance / fitness trainer</option>
+<option value="Content creator / media">Content creator / media</option>
+<option value="Past Velocity Pro Sims customer">Past Velocity Pro Sims customer</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div class="vc-fg">
+<label>Your city &amp; state</label><input type="text" id="vcCity" name="vcCity" placeholder="e.g. Charlotte, NC">
+</div>
+</div>
+</div>
+
+<div class="vc-fs">
+<div class="vc-fs-title">2. The driver you're referring</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Driver / client name <span class="vc-req">*</span></label><input type="text" id="vcDriverName" name="vcDriverName">
+</div>
+<div class="vc-fg">
+<label>Who should we contact first? <span class="vc-req">*</span></label>
+<select id="vcContactPref" name="vcContactPref">
+<option value="">Select one...</option>
+<option value="driver">Contact the driver directly</option>
+<option value="referrer">Contact me first — I'll make the introduction</option>
+</select>
+</div>
+</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Driver's email</label><input type="email" id="vcDriverEmail" name="vcDriverEmail">
+</div>
+<div class="vc-fg">
+<label>Driver's phone</label><input type="tel" id="vcDriverPhone" name="vcDriverPhone">
+</div>
+</div>
+<div class="vc-grid full">
+<div class="vc-fg">
+<label>Driver's city &amp; state</label><input type="text" id="vcDriverCity" name="vcDriverCity" placeholder="Helps us plan delivery and setup"><span class="vc-hint">If you'd rather we go through you first, leave the driver's contact details blank — we'll call you.</span>
+</div>
+</div>
+</div>
+
+<div class="vc-fs">
+<div class="vc-fs-title">3. About the driver's goals</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Driver's sim racing experience <span class="vc-req">*</span></label>
+<select id="vcExperience" name="vcExperience">
+<option value="">Select one...</option>
+<option value="new">Brand new to sim racing</option>
+<option value="casual">Casual — a controller or an entry-level wheel</option>
+<option value="experienced">Experienced sim racer</option>
+<option value="real-world">Real-world racing or track experience</option>
+</select>
+</div>
+<div class="vc-fg">
+<label>How serious are they? <span class="vc-req">*</span></label>
+<select id="vcTimeline" name="vcTimeline">
+<option value="">Select one...</option>
+<option value="within-30-days">Ready to move forward — buying within 30 days</option>
+<option value="just-exploring">Just exploring for now</option>
+</select>
+</div>
+</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Intended use</label>
+<select id="vcUse" name="vcUse">
+<option value="">Not sure yet</option>
+<option value="personal">Personal / home</option>
+<option value="training">Training / driver development</option>
+<option value="racing-team">Racing team</option>
+<option value="commercial">Commercial / business</option>
+<option value="corporate-events">Corporate events</option>
+<option value="entertainment-venue">Entertainment venue</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="vc-fg">
+<label>Budget range</label>
+<select id="vcBudget" name="vcBudget">
+<option value="need-guidance">Needs guidance on budget</option>
+<option value="under-5k">Under $5,000</option>
+<option value="5k-10k">$5,000 – $10,000</option>
+<option value="10k-20k">$10,000 – $20,000</option>
+<option value="20k-35k">$20,000 – $35,000</option>
+<option value="35k-50k">$35,000 – $50,000</option>
+<option value="50k-plus">$50,000+</option>
+</select>
+</div>
+</div>
+<div class="vc-grid">
+<div class="vc-fg">
+<label>Should one of our agents call them? <span class="vc-req">*</span></label>
+<select id="vcWantsCall" name="vcWantsCall">
+<option value="">Select one...</option>
+<option value="yes">Yes, a phone call is welcome</option>
+<option value="no">No call — email only</option>
+</select>
+<span class="vc-hint"><strong>Zero-pressure call.</strong> We only ask about their goals so we can quote properly. If you asked us to contact you first, we'll call you.</span>
+</div>
+<div class="vc-fg">
+<label>How many simulators</label>
+<select id="vcNumSims" name="vcNumSims">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4+">4 or more</option>
+</select>
+</div>
+</div>
+<div class="vc-grid full">
+<div class="vc-fg">
+<label>Anything we should know</label><textarea id="vcNotes" name="vcNotes" placeholder="What they race, what they want to get out of a simulator, deadlines. No need to list parts — we'll recommend what fits their goals."></textarea>
+</div>
+</div>
+</div>
+
+<div class="vc-fs">
+<div class="vc-fs-title">4. Confirm</div>
+<label class="vc-check" for="vcConsentDriver"><input type="checkbox" id="vcConsentDriver"><span>The driver knows I'm referring them and expects to hear from Velocity Pro Sims.</span></label>
+<label class="vc-check" for="vcConsentTerms"><input type="checkbox" id="vcConsentTerms"><span>I agree to the referral program terms — commission is paid on referred builds that close and are paid in full, and terms are confirmed with me before the deal closes.</span></label>
+</div>
+
+<div class="vc-submit">
+<button type="submit" class="vc-btn vc-btn-primary" id="vcSubmit">Register This Lead</button>
+<div class="vc-submit-note">We answer every registration. Questions first? Call or text (954) 296-6197.</div>
+</div>
+
+<div class="vc-success" id="vcSuccess">
+<div class="vc-success-mark"><svg width="36" height="36" viewbox="0 0 24 24" fill="none" stroke="#0A0F06" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></div>
+<h3>Lead registered</h3>
+<p>It's in our pipeline and tagged to you. We'll reach out to get the build spec'd, and we'll confirm your commission terms with you directly. Save your reference number.</p>
+<div class="vc-success-ref" id="vcSuccessRef"></div>
+<div style="margin-top:28px"><button type="button" class="vc-btn vc-btn-dark" onclick="document.getElementById('vcSuccess').classList.remove('show');window.scrollTo({top:document.getElementById('register').offsetTop-40,behavior:'smooth'});">Register Another Lead</button></div>
+</div>
+</form>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="vc-section" id="faq">
+<div class="vc-wrap">
+<div class="vc-kicker">Straight answers</div>
+<h2>How the program works</h2>
+<div class="vc-faq">
+<div class="vc-faq-item">
+<h3>What's the commission?</h3>
+<p>We pay a commission on every referred build that closes and is paid in full. It scales with the size of the build, so we confirm the exact number with you directly when we reach out — before anything closes. A $30,000 team setup and a $5,000 starter rig aren't the same conversation.</p>
+</div>
+<div class="vc-faq-item">
+<h3>When do I get paid?</h3>
+<p>After the build is paid in full and delivered. We contact you to arrange payment — no invoicing chase, no portal to log into.</p>
+</div>
+<div class="vc-faq-item">
+<h3>Does it cost anything to join?</h3>
+<p>No. There's no fee, no minimum, no quota and no contract. Register one lead a year or one a week.</p>
+</div>
+<div class="vc-faq-item">
+<h3>Do I have to sell anything?</h3>
+<p>No. Register the lead and we handle the conversation, the spec, the quote, the build and the support. If you'd rather introduce us yourself first, tell us on the form and we'll come to you instead of the driver.</p>
+</div>
+<div class="vc-faq-item">
+<h3>Can I refer more than one driver?</h3>
+<p>Yes — there's no limit. Submit the form again for each one so every lead gets its own reference number and stays tied to you.</p>
+</div>
+<div class="vc-faq-item">
+<h3>What if my driver already contacted you?</h3>
+<p>Register them anyway and note it in the form. Credit goes to the first registered referral, so it's worth registering as soon as the conversation starts rather than waiting for them to decide.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="vc-cta">
+<div class="vc-wrap">
+<h2>Got a driver in mind right now?</h2>
+<p>Register them before someone else does. It takes about a minute.</p>
+<div class="vc-cta-actions">
+<a href="#register" class="vc-btn vc-btn-dark">Register a Lead</a>
+<a href="tel:+19542966197" class="vc-btn vc-btn-dark">Call (954) 296-6197</a>
+</div>
+</div>
+</section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What's the commission in the Velocity Pro Sims referral program?","acceptedAnswer":{"@type":"Answer","text":"Velocity Pro Sims pays a commission on every referred simulator build that closes and is paid in full. The commission scales with the size of the build and the exact terms are confirmed with the referring partner directly before the deal closes."}},
+{"@type":"Question","name":"When does a referral partner get paid?","acceptedAnswer":{"@type":"Answer","text":"Commission is paid after the referred build is paid in full and delivered. Velocity Pro Sims contacts the referring partner to arrange payment."}},
+{"@type":"Question","name":"Does it cost anything to join the referral program?","acceptedAnswer":{"@type":"Answer","text":"No. There is no fee, no minimum, no quota and no contract to register leads in the Velocity Pro Sims referral program."}},
+{"@type":"Question","name":"Do driver coaches have to sell the simulator themselves?","acceptedAnswer":{"@type":"Answer","text":"No. The coach registers the lead and Velocity Pro Sims handles the conversation, the spec, the quote, the build, the delivery and the support. Coaches can also ask to be contacted first so they can make the introduction themselves."}},
+{"@type":"Question","name":"Can a coach refer more than one driver?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no limit on referrals. Each lead should be submitted through the form separately so it receives its own reference number and stays tied to the referring partner."}}
+]}
+</script>
+
+<script>(function(){
+  var FB_CONFIG = {apiKey:"AIzaSyDHKg7eVImJnhuV1r2SM3BhmH1zToDoXkg",authDomain:"velocity-pro-sims-sop.firebaseapp.com",projectId:"velocity-pro-sims-sop",storageBucket:"velocity-pro-sims-sop.firebasestorage.app",messagingSenderId:"473323330307",appId:"1:473323330307:web:0017e858ea4b923ed96736"};
+  var EJS_KEY='ea3jgX2jgaRfO2JyK', EJS_SERVICE='service_e8quu9b', EJS_TEMPLATE='template_zsgll86';
+  var NOTIFY='sales@velocityprosims.com,jc.simulatorracing@gmail.com';
+
+  function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=function(){rej(new Error('Failed to load '+src));};document.head.appendChild(s);});}
+
+  /* The theme normally provides firebase + emailjs globally. If it doesn't
+     (or the page is viewed on a template that omits them) load them here so
+     the form never silently fails. */
+  async function ensureFirebase(){
+    if (typeof firebase === 'undefined'){
+      await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js');
+    } else if (!firebase.firestore){
+      await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js');
+    }
+    if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+    return firebase.firestore();
+  }
+  async function ensureEmailjs(){
+    if (typeof emailjs === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js');
+    try { emailjs.init(EJS_KEY); } catch(e){}
+    return emailjs;
+  }
+
+  function ref(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='VPS-';var a=new Uint8Array(6);(window.crypto||window.msCrypto).getRandomValues(a);for(var i=0;i<6;i++)r+=c.charAt(a[i]%c.length);return r;}
+
+  var USE={'personal':'Personal / Home','training':'Training / Driver Dev','racing-team':'Racing Team','commercial':'Commercial / Business','corporate-events':'Corporate Events','entertainment-venue':'Entertainment Venue','other':'Other'};
+  var EXP={'new':'Brand new to sim racing','casual':'Casual (controller or entry-level wheel)','experienced':'Experienced sim racer','real-world':'Real-world racing or track experience'};
+  var BUD={'need-guidance':'Needs guidance on budget','under-5k':'Under $5,000','5k-10k':'$5,000 - $10,000','10k-20k':'$10,000 - $20,000','20k-35k':'$20,000 - $35,000','35k-50k':'$35,000 - $50,000','50k-plus':'$50,000+','unsure':'Not sure yet'};
+  var TL={'within-30-days':'Ready within 30 days','just-exploring':'Just exploring'};
+
+  var form = document.getElementById('vcForm');
+  if (!form) return;
+  var errorDiv = document.getElementById('vcError');
+  var btn = document.getElementById('vcSubmit');
+  var get = function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+  var checked = function(id){var el=document.getElementById(id);return !!(el&&el.checked);};
+
+  function showError(msg){errorDiv.textContent=msg;errorDiv.classList.add('show');errorDiv.scrollIntoView({behavior:'smooth',block:'center'});}
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault(); e.stopPropagation();
+    errorDiv.classList.remove('show'); errorDiv.textContent='';
+
+    var missing=[];
+    if(!get('vcName')) missing.push('your name');
+    var email=get('vcEmail');
+    if(!email||!/^\S+@\S+\.\S+$/.test(email)) missing.push('a valid email for you');
+    if(!get('vcPhone')) missing.push('your phone');
+    if(!get('vcRole')) missing.push('what you do');
+    if(!get('vcDriverName')) missing.push("the driver's name");
+    var pref=get('vcContactPref');
+    if(!pref) missing.push('who we should contact first');
+    if(!get('vcExperience')) missing.push("the driver's experience level");
+    if(!get('vcTimeline')) missing.push('how serious they are');
+    if(!get('vcWantsCall')) missing.push('whether we should call them');
+    if(missing.length){showError('Almost there - please add: '+missing.join(', ')+'.');return false;}
+
+    var dEmail=get('vcDriverEmail'), dPhone=get('vcDriverPhone');
+    if(dEmail && !/^\S+@\S+\.\S+$/.test(dEmail)){showError("That driver email doesn't look right - please check it.");return false;}
+    if(pref==='driver' && !dEmail && !dPhone){showError("To contact the driver directly we need their email or phone. Add one, or switch to “Contact me first” and we'll call you instead.");return false;}
+    if(!checked('vcConsentDriver')||!checked('vcConsentTerms')){showError('Please confirm both boxes at the bottom of the form.');return false;}
+
+    btn.disabled=true; btn.innerHTML='<span class="vc-spinner"></span> Registering...';
+
+    var refNumber = ref();
+    var use=get('vcUse'), budget=get('vcBudget'), timeline=get('vcTimeline');
+    var useL=USE[use]||'Not specified', budL=BUD[budget]||'Not specified', tlL=TL[timeline]||'Not specified';
+    var experience=get('vcExperience'), wantsCall=get('vcWantsCall');
+    var ready = timeline==='within-30-days';
+    var priority = ready && wantsCall==='yes' ? 'HOT - ready within 30 days, call welcome' : ready ? 'READY - within 30 days, email only' : wantsCall==='yes' ? 'EXPLORING - call welcome' : 'EXPLORING - email only';
+    var prefL = pref==='driver' ? 'Contact the driver directly' : 'Contact the referring partner first';
+
+    var notes =
+      'REFERRAL PARTNER LEAD - registered through the VPS Referral Program page.\n' +
+      '>> CONTACT PREFERENCE: ' + prefL + '\n\n' +
+      'REFERRED BY\n' +
+      'Name: ' + get('vcName') + '\n' +
+      'Business / team: ' + (get('vcBusiness')||'Not given') + '\n' +
+      'Role: ' + get('vcRole') + '\n' +
+      'Email: ' + email + '\n' +
+      'Phone: ' + get('vcPhone') + '\n' +
+      'Location: ' + (get('vcCity')||'Not given') + '\n\n' +
+      'DRIVER / CLIENT\n' +
+      'Name: ' + get('vcDriverName') + '\n' +
+      'Email: ' + (dEmail||'Not given') + '\n' +
+      'Phone: ' + (dPhone||'Not given') + '\n' +
+      'Location: ' + (get('vcDriverCity')||'Not given') + '\n\n' +
+      'THE BUILD\n' +
+      'Priority: ' + priority + '\n' +
+      'Driver experience: ' + (EXP[experience]||experience) + '\n' +
+      'Phone call: ' + (wantsCall==='yes' ? 'Welcome' : 'No - email only') + '\n' +
+      'Intended use: ' + useL + '\n' +
+      'Budget: ' + budL + '\n' +
+      'Timeline: ' + tlL + '\n' +
+      'Simulators: ' + get('vcNumSims') + '\n' +
+      (get('vcNotes') ? '\nNOTES FROM THE REFERRING PARTNER\n' + get('vcNotes') + '\n' : '') +
+      '\nConfirmed: driver is aware of the referral. Confirmed: partner agreed to program terms.';
+
+    var payload = {
+      clientName: get('vcDriverName'),
+      clientCompany: '',
+      clientEmail: dEmail,
+      clientPhone: dPhone,
+      clientAddress: get('vcDriverCity'),
+      intendedUse: use,
+      budget: budget,
+      budgetRange: budget,
+      timeline: timeline,
+      experience: experience,
+      wantsCall: wantsCall,
+      bestCallTime: '',
+      numSims: get('vcNumSims') || '1',
+      notes: notes,
+      needBy: tlL,
+      status: 'new',
+      source: 'coach-referral',
+      leadType: 'referral',
+      createdAt: new Date().toISOString(),
+      refNumber: refNumber,
+      referredBy: get('vcName'),
+      referrerName: get('vcName'),
+      referrerCompany: get('vcBusiness'),
+      referrerEmail: email,
+      referrerPhone: get('vcPhone'),
+      referrerType: get('vcRole'),
+      referrerCity: get('vcCity'),
+      referralContactPreference: pref,
+      referralConsentDriverAware: true,
+      referralConsentTerms: true
+    };
+
+    try {
+      var db = await ensureFirebase();
+      await db.collection('simPipelineQuotes').add(payload);
+    } catch (err) {
+      btn.disabled=false; btn.innerHTML='Register This Lead';
+      showError("Something went wrong sending your registration. Please try again, or call/text (954) 296-6197 and we'll take the lead over the phone. (" + (err && err.message ? err.message : 'Unknown error') + ')');
+      return false;
+    }
+
+    document.getElementById('vcSuccessRef').textContent = 'Reference: ' + refNumber;
+    document.getElementById('vcSuccess').classList.add('show');
+    document.getElementById('vcSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+    form.reset();
+    btn.disabled=false; btn.innerHTML='Register This Lead';
+
+    try {
+      var ejs = await ensureEmailjs();
+      var msg = 'NEW COACH REFERRAL LEAD (VPS Referral Program page)\n\nReference: ' + refNumber + '\nSubmitted: ' + new Date().toLocaleString() + '\n\n' + notes;
+      await ejs.send(EJS_SERVICE, EJS_TEMPLATE, {
+        to_email: NOTIFY,
+        subject: (ready && wantsCall==='yes' ? 'HOT LEAD - ' : '') + 'New Referral Lead - ' + payload.clientName + ' (via ' + payload.referrerName + ')',
+        message: msg,
+        from_name: 'VPS Referral Program',
+        reply_to: email
+      });
+    } catch (emailErr) { console.error('Referral email notification failed:', emailErr); }
+
+    return false;
+  });
+})();</script>
+</div>
+<form id="qeQuoteForm" style="display:none" aria-hidden="true"></form>
