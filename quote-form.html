@@ -278,6 +278,21 @@
     .form-hero h1 { text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
     .section-header h2 { text-transform: uppercase; letter-spacing: 1px; font-weight: 800; font-size: 1.3rem; }
     .section-header { border-bottom-color: rgba(125,194,66,0.18); }
+    /* Choice buttons (pick one) */
+    .choice-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    @media (max-width: 600px) { .choice-group { grid-template-columns: 1fr; } }
+    .choice-btn { padding: 14px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-input); cursor: pointer; text-align: center; transition: all var(--transition); user-select: none; }
+    .choice-btn strong { display: block; font-family: 'Rajdhani', sans-serif; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-primary); }
+    .choice-btn span { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+    .choice-btn:hover { border-color: rgba(125,194,66,0.5); }
+    .choice-btn.selected { background: rgba(125,194,66,0.15); border-color: var(--green); }
+    .choice-btn.selected strong { color: var(--green-light); }
+    .field-group.error .choice-btn { border-color: #ef4444; }
+    .call-note { background: var(--green-dim); border: 1px solid rgba(125,194,66,0.35); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.92rem; color: var(--text-primary); text-align: center; margin-bottom: 16px; line-height: 1.55; }
+    .call-note strong { color: var(--green-light); }
+    .next-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+    .next-links a { display: inline-block; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid var(--green); color: var(--green-light); font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none; }
+    .next-links a:hover { background: var(--green-dim); }
   </style>
 </head>
 <body>
@@ -290,8 +305,8 @@
 <div class="form-container" id="formContainer">
 
   <div class="form-hero">
-    <h1>Build Your Dream Racing Simulator</h1>
-    <p>Tell us about what you're looking for and we'll put together a custom quote tailored to your needs.</p>
+    <h1>Let's Find the Right Simulator for You</h1>
+    <p>Answer a few quick questions about you and your goals. We'll recommend the options that make sense and quote them properly.</p>
   </div>
 
   <!-- ═══ CONTACT INFO ═══ -->
@@ -339,15 +354,27 @@
     </div>
   </div>
 
-  <!-- ═══ ABOUT YOUR BUILD ═══ -->
+  <!-- ═══ ABOUT YOU ═══ -->
   <div class="form-section">
     <div class="section-header">
-      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-bullseye"></i></div>
-      <div><h2>About Your Build</h2><div class="section-sub">The big picture: who it's for, your budget, and when you'd like it. No technical knowledge needed here.</div></div>
+      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-flag-checkered"></i></div>
+      <div><h2>About You</h2><div class="section-sub">You don't need to know the hardware. Tell us about you and we'll match the equipment to your goals.</div></div>
     </div>
     <div class="form-grid">
+      <div class="field-group full">
+        <label>Your Sim Racing Experience <span class="required">*</span></label>
+        <select id="rq_experience">
+          <option value="">— Select —</option>
+          <option value="new">Brand new to sim racing</option>
+          <option value="casual">Casual — I've used a controller or an entry-level wheel</option>
+          <option value="experienced">Experienced sim racer</option>
+          <option value="real-world">Real-world racing or track experience</option>
+        </select>
+        <div class="field-hint">There's no wrong answer — this tells us where to start.</div>
+        <span class="error-msg">Please select your experience level</span>
+      </div>
       <div class="field-group">
-        <label>Intended Use <span class="required">*</span></label>
+        <label>Who Is It For? <span class="required">*</span></label>
         <select id="rq_intendedUse">
           <option value="">— Select —</option>
           <option value="personal">Personal / Home Use</option>
@@ -358,11 +385,34 @@
           <option value="training">Training / Driver Development</option>
           <option value="other">Other</option>
         </select>
-        <div class="field-hint">Who it's for and where it'll live — your home, a business, events, training, etc.</div>
-        <span class="error-msg">Please select an intended use</span>
+        <div class="field-hint">Where the simulator will live and who will use it.</div>
+        <span class="error-msg">Please select who it's for</span>
       </div>
       <div class="field-group">
-        <label>Budget Range</label>
+        <label>Your Main Goal <span class="required">*</span></label>
+        <select id="rq_mainGoal">
+          <option value="">— Select —</option>
+          <option value="competitive-online">Competitive online racing (iRacing, leagues)</option>
+          <option value="casual-fun">Casual fun for me, family and friends</option>
+          <option value="driver-training">Real-world driver training and practice</option>
+          <option value="business">Business use — customers, guests or staff</option>
+          <option value="other">Something else (tell us below)</option>
+        </select>
+        <div class="field-hint">What you most want to do with it.</div>
+        <span class="error-msg">Please select your main goal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BUDGET & TIMING ═══ -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-bullseye"></i></div>
+      <div><h2>Budget &amp; Timing</h2><div class="section-sub">These two answers let us quote something real instead of guessing.</div></div>
+    </div>
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Budget Range <span class="required">*</span></label>
         <select id="rq_budget">
           <option value="">— Select —</option>
           <option value="under-5k">Under $5,000</option>
@@ -371,22 +421,10 @@
           <option value="20k-35k">$20,000 – $35,000</option>
           <option value="35k-50k">$35,000 – $50,000</option>
           <option value="50k-plus">$50,000+</option>
-          <option value="unsure">Not sure yet</option>
+          <option value="need-guidance">I'd like guidance on what fits my budget</option>
         </select>
-        <div class="field-hint">A rough ballpark is fine. We build to fit your budget — no pressure.</div>
-      </div>
-      <div class="field-group">
-        <label>Timeline</label>
-        <select id="rq_timeline">
-          <option value="">— Select —</option>
-          <option value="asap">As soon as possible</option>
-          <option value="1-2weeks">1–2 weeks</option>
-          <option value="1month">Within a month</option>
-          <option value="2-3months">2–3 months</option>
-          <option value="flexible">Flexible / No rush</option>
-          <option value="just-exploring">Just exploring options</option>
-        </select>
-        <div class="field-hint">When you'd like to have it. “Just exploring” is totally fine.</div>
+        <div class="field-hint">Complete turnkey simulators start at $3,995.</div>
+        <span class="error-msg">Please select a budget range</span>
       </div>
       <div class="field-group">
         <label>Number of Simulators</label>
@@ -399,216 +437,73 @@
         </select>
         <div class="field-hint">How many complete setups you need.</div>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══ COCKPIT & SEATING ═══ -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-chair"></i></div>
-      <div><h2>Cockpit &amp; Seating</h2><div class="section-sub">The seat and frame you sit in. Not sure? Choose "Not Sure" and we'll recommend the right fit.</div></div>
-    </div>
-    <div class="form-grid">
-      <div class="field-group">
-        <label>Chassis Preference</label>
-        <select id="rq_chassis">
-          <option value="">— Select —</option>
-          <option value="GT">GT</option>
-          <option value="Formula">Formula</option>
-          <option value="not-sure">Not Sure Yet</option>
-        </select>
-        <div class="field-hint">The frame you sit in. GT sits you upright like a sports car; Formula reclines you like an F1 car.</div>
-      </div>
-      <div class="field-group">
-        <label>Monitor Mount</label>
-        <select id="rq_monitorMount">
-          <option value="">Not sure / Open to suggestion</option>
-          <option value="Single Free-Standing">Single Free-Standing</option>
-          <option value="Triple Free-Standing">Triple Free-Standing</option>
-          <option value="Integrated Single">Integrated Single</option>
-          <option value="Integrated Free-Standing">Integrated Free-Standing</option>
-          <option value="other">Other (specify in notes)</option>
-        </select>
-        <div class="field-hint">How the screens are held up — on the rig itself, or on a separate free-standing stand.</div>
+      <div class="field-group full">
+        <label>Where Are You in the Process? <span class="required">*</span></label>
+        <div class="choice-group" id="rq_timeline">
+          <div class="choice-btn" data-value="within-30-days" onclick="setChoice(this)">
+            <strong>Ready to move forward</strong><span>I plan to buy within the next 30 days</span>
+          </div>
+          <div class="choice-btn" data-value="just-exploring" onclick="setChoice(this)">
+            <strong>Just exploring</strong><span>I'm researching and not ready to buy yet</span>
+          </div>
+        </div>
+        <span class="error-msg">Please choose one</span>
       </div>
       <div class="field-group full">
-        <label>Seat Preferences</label>
-        <input type="text" id="rq_seatPrefs" placeholder="Any seat brand/style preference? (e.g. bucket seat, GT seat, specific brand)">
-        <div class="field-hint">Any seat style, size, or brand you have in mind. Optional.</div>
+        <label>Delivery or Pickup</label>
+        <select id="rq_fulfillment">
+          <option value="">Not sure yet</option>
+          <option value="delivery-install">Deliver and install it for me</option>
+          <option value="pickup">I'll pick it up at the Daytona Beach shop</option>
+        </select>
+        <div class="field-hint">We use the location you entered above to quote delivery.</div>
       </div>
     </div>
   </div>
 
-  <!-- ═══ CONTROLS & INPUT ═══ -->
+  <!-- ═══ TALK TO AN EXPERT ═══ -->
   <div class="form-section">
     <div class="section-header">
-      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-gamepad"></i></div>
-      <div><h2>Controls &amp; Input</h2><div class="section-sub">The wheel, pedals, and extras you actually touch. New to this? Every item has a plain-English note under it.</div></div>
+      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-phone-volume"></i></div>
+      <div><h2>Talk to a Simulator Expert</h2><div class="section-sub">Optional, and often the fastest way to an accurate quote.</div></div>
+    </div>
+    <div class="call-note">
+      <strong>This is a zero-pressure call.</strong> Nobody is going to sell you anything on it. One of our professional agents simply asks about your goals, your space and how you want to drive, so the quote we send is built around you.
     </div>
     <div class="form-grid">
-      <div class="field-group">
-        <label>Wheel / Motor</label>
-        <input type="text" id="rq_wheelMotor" placeholder="Any preference? (e.g. Fanatec, Simucube, Moza)">
-        <div class="field-hint">The motor the wheel attaches to. “Direct drive” gives the strongest, most realistic feel. Unfamiliar? We'll guide you.</div>
-      </div>
-      <div class="field-group">
-        <label>Steering Wheel</label>
-        <input type="text" id="rq_steeringWheel" placeholder="Wheel preference? (e.g. round, GT, formula)">
-        <div class="field-hint">The wheel you actually hold — round for GT cars, flat-bottomed for Formula.</div>
-      </div>
-      <div class="field-group">
-        <label>Pedals</label>
-        <input type="text" id="rq_pedals" placeholder="Pedal preference? (e.g. Heusinkveld, Fanatec)">
-        <div class="field-hint">The gas, brake, and clutch. “Load cell” pedals feel like pressing a real car's brake.</div>
-      </div>
-      <div class="field-group">
-        <label>Shifter</label>
-        <select id="rq_shifter">
-          <option value="">Not sure</option>
-          <option value="yes">Yes, I want a shifter</option>
-          <option value="no">No shifter needed</option>
-        </select>
-        <div class="field-hint">A separate gear lever, like a manual stick shift. Optional.</div>
-      </div>
-      <div class="field-group">
-        <label>Handbrake</label>
-        <select id="rq_handbrake">
-          <option value="">Not sure</option>
-          <option value="yes">Yes, I want a handbrake</option>
-          <option value="no">No handbrake needed</option>
-        </select>
-        <div class="field-hint">A pull lever for sliding the car — great for rally and drifting. Optional.</div>
-      </div>
-      <div class="field-group">
-        <label>Button Box</label>
-        <select id="rq_buttonBox">
-          <option value="">Not sure</option>
-          <option value="yes">Yes, I want a button box</option>
-          <option value="no">No button box needed</option>
-        </select>
-        <div class="field-hint">Extra buttons and switches for in-car controls. Optional.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ DISPLAY & TECHNOLOGY ═══ -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-desktop"></i></div>
-      <div><h2>Display &amp; Technology</h2><div class="section-sub">What you look at while driving, and the computer that powers it all.</div></div>
-    </div>
-    <div class="form-grid">
-      <div class="field-group">
-        <label>Screen Setup</label>
-        <select id="rq_screenOption">
-          <option value="">Not sure / Open to suggestion</option>
-          <option value="Single Screen">Single Screen</option>
-          <option value="Ultrawide 49">Ultrawide 49"</option>
-          <option value="Triple Screens">Triple Screens</option>
-          <option value="VR Only">VR Only</option>
-          <option value="other">Other (specify in notes)</option>
-        </select>
-        <div class="field-hint">How you'll see the track — one screen, a big ultrawide, three screens, or VR.</div>
-      </div>
-      <div class="field-group">
-        <label>VR Headset</label>
-        <select id="rq_vr">
-          <option value="">Not sure</option>
-          <option value="yes">Yes, I want VR</option>
-          <option value="addon">Yes, in addition to screens</option>
-          <option value="no">No VR needed</option>
-        </select>
-        <div class="field-hint">A headset for a fully immersive, look-around view — instead of, or alongside, screens.</div>
-      </div>
       <div class="field-group full">
-        <label>PC Preferences</label>
-        <input type="text" id="rq_pcPrefs" placeholder="Any PC spec preferences? (e.g. high-end, mid-range, specific GPU)">
-        <div class="field-hint">The computer that runs everything. Want high-end, mid-range, or a specific part? Or leave it to us.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ IMMERSION & MOTION ═══ -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-wave-square"></i></div>
-      <div><h2>Immersion &amp; Motion</h2><div class="section-sub">Optional extras that make it feel real — feeling the road, physical motion, and sound.</div></div>
-    </div>
-    <div class="form-grid">
-      <div class="field-group">
-        <label>Haptics / Tactile Feedback</label>
-        <div class="tri-state" id="rq_haptics">
-          <div class="tri-btn" onclick="setTri(this,'yes')">Yes</div>
-          <div class="tri-btn" onclick="setTri(this,'no')">No</div>
-          <div class="tri-btn active-unsure" onclick="setTri(this,'unsure')">Not Sure</div>
+        <label>Would You Like Us to Call You? <span class="required">*</span></label>
+        <div class="choice-group" id="rq_wantsCall">
+          <div class="choice-btn" data-value="yes" onclick="setChoice(this);toggleCallTime()">
+            <strong>Yes, please call me</strong><span>A quick, friendly call about my goals</span>
+          </div>
+          <div class="choice-btn" data-value="no" onclick="setChoice(this);toggleCallTime()">
+            <strong>No call, email me</strong><span>Send what you can by email</span>
+          </div>
         </div>
-        <div class="field-hint">Bass-shakers that let you feel the road, engine, and bumps through the seat.</div>
+        <span class="error-msg">Please let us know if we should call you</span>
       </div>
-      <div class="field-group">
-        <label>Motion Platform</label>
-        <div class="tri-state" id="rq_motion">
-          <div class="tri-btn" onclick="setTri(this,'yes')">Yes</div>
-          <div class="tri-btn" onclick="setTri(this,'no')">No</div>
-          <div class="tri-btn active-unsure" onclick="setTri(this,'unsure')">Not Sure</div>
-        </div>
-        <div class="field-hint">A platform that physically tilts and moves the whole rig as you drive — the most immersive option.</div>
-      </div>
-      <div class="field-group">
-        <label>Audio</label>
-        <select id="rq_audio">
-          <option value="">Not sure / Open to suggestion</option>
-          <option value="Headphones">Headphones</option>
-          <option value="Standard Speakers">Standard Speakers</option>
-          <option value="Premium Surround">Premium Surround Sound</option>
-          <option value="other">Other (specify in notes)</option>
+      <div class="field-group full" id="callTimeWrap" style="display:none;">
+        <label>Best Time to Call</label>
+        <select id="rq_bestCallTime">
+          <option value="anytime">Any time during the day</option>
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
         </select>
-        <div class="field-hint">How you'll hear it — headphones, regular speakers, or full surround sound.</div>
+        <div class="field-hint">We'll call the phone number you entered above. Times are Eastern.</div>
       </div>
     </div>
   </div>
 
-  <!-- ═══ SERVICES & DELIVERY ═══ -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-truck"></i></div>
-      <div><h2>Services &amp; Delivery</h2><div class="section-sub">Whether we build it, deliver it, and set it up for you.</div></div>
-    </div>
-    <div class="form-grid">
-      <div class="field-group">
-        <label>Professional Build &amp; Assembly</label>
-        <div class="tri-state" id="rq_buildService">
-          <div class="tri-btn active-yes" onclick="setTri(this,'yes')">Yes</div>
-          <div class="tri-btn" onclick="setTri(this,'no')">No, I'll build it</div>
-          <div class="tri-btn" onclick="setTri(this,'unsure')">Not Sure</div>
-        </div>
-        <div class="field-hint">Want us to build and assemble it for you, or would you rather put it together yourself?</div>
-      </div>
-      <div class="field-group">
-        <label>Delivery Needed?</label>
-        <div class="tri-state" id="rq_delivery">
-          <div class="tri-btn active-yes" onclick="setTri(this,'yes')">Yes</div>
-          <div class="tri-btn" onclick="setTri(this,'no')">No, I'll pick up</div>
-          <div class="tri-btn" onclick="setTri(this,'unsure')">Not Sure</div>
-        </div>
-        <div class="field-hint">Want us to deliver (and set it up), or will you pick it up?</div>
-      </div>
-      <div class="field-group full">
-        <label>Delivery / Installation Address</label>
-        <input type="text" id="rq_deliveryAddress" placeholder="Full address for delivery (if different from above)">
-        <div class="field-hint">Where we'd ship or set it up, if different from your address above.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ ADDITIONAL NOTES ═══ -->
+  <!-- ═══ YOUR GOALS ═══ -->
   <div class="form-section">
     <div class="section-header">
       <div class="section-icon" style="background:rgba(125,194,66,0.14);color:#8FD94E;"><i class="fas fa-message"></i></div>
-      <div><h2>Additional Notes</h2><div class="section-sub">Anything else on your mind. Totally optional.</div></div>
+      <div><h2>Tell Us About Your Goals</h2><div class="section-sub">Optional. In your own words.</div></div>
     </div>
     <div class="field-group">
-      <textarea id="rq_notes" rows="5" placeholder="Tell us more about what you're envisioning, any specific requirements, inspiration builds, questions, etc."></textarea>
-        <div class="field-hint">Inspiration builds, special requirements, questions — the more we know, the better we tailor your quote.</div>
+      <textarea id="rq_notes" rows="4" placeholder="What do you want to drive? Who will use it? What room is it going in? Anything else we should know."></textarea>
+      <div class="field-hint">No need to list parts — we'll recommend the equipment that fits what you describe.</div>
     </div>
   </div>
 
@@ -617,17 +512,7 @@
     <button type="button" class="submit-btn" id="submitBtn" onclick="event.preventDefault();submitQuoteRequest()">
       <i class="fas fa-paper-plane"></i> Submit Quote Request
     </button>
-    <div class="submit-note">We typically respond within 1–2 business days.</div>
-  </div>
-</div>
-
-<!-- Success state (hidden initially) -->
-<div class="form-container" id="successContainer" style="display:none;">
-  <div class="success-card">
-    <div class="icon"><i class="fas fa-check-circle"></i></div>
-    <h2>Quote Request Submitted!</h2>
-    <p>Thank you for your interest in a custom Velocity Pro Sims racing simulator. Our team will review your request and get back to you within 1–2 business days.</p>
-    <div class="ref" id="successRef"></div>
+    <div class="submit-note">Takes about two minutes. We typically respond within 1–2 business days.</div>
   </div>
 </div>
 
@@ -655,19 +540,20 @@
   const NOTIFY_EMAILS = 'sales@velocityprosims.com';
   if (typeof emailjs !== 'undefined') emailjs.init(EMAILJS_PUBLIC_KEY);
 
-  /* ── Tri-state toggle helper ── */
-  function setTri(btn, val) {
-    const parent = btn.closest('.tri-state');
-    parent.querySelectorAll('.tri-btn').forEach(b => b.className = 'tri-btn');
-    if (val === 'yes') btn.classList.add('active-yes');
-    else if (val === 'no') btn.classList.add('active-no');
-    else btn.classList.add('active-unsure');
-    parent.dataset.value = val;
+  /* ── Pick-one choice buttons ── */
+  function setChoice(btn) {
+    const parent = btn.closest('.choice-group');
+    parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    parent.dataset.value = btn.dataset.value;
+    parent.closest('.field-group').classList.remove('error');
   }
-
-  function getTriValue(id) {
+  function getChoice(id) {
     const el = document.getElementById(id);
-    return el ? (el.dataset.value || 'unsure') : 'unsure';
+    return el ? (el.dataset.value || '') : '';
+  }
+  function toggleCallTime() {
+    document.getElementById('callTimeWrap').style.display = getChoice('rq_wantsCall') === 'yes' ? '' : 'none';
   }
 
   /* ── Reference generator ── */
@@ -689,7 +575,10 @@
       { id: 'rq_email', type: 'email' },
       { id: 'rq_phone', type: 'input' },
       { id: 'rq_address', type: 'input' },
+      { id: 'rq_experience', type: 'select' },
       { id: 'rq_intendedUse', type: 'select' },
+      { id: 'rq_mainGoal', type: 'select' },
+      { id: 'rq_budget', type: 'select' },
     ];
     required.forEach(f => {
       const el = document.getElementById(f.id);
@@ -698,6 +587,11 @@
       let fieldValid = !!val;
       if (f.type === 'email') fieldValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
       if (!fieldValid) { group.classList.add('error'); valid = false; }
+      else { group.classList.remove('error'); }
+    });
+    ['rq_timeline', 'rq_wantsCall'].forEach(id => {
+      const group = document.getElementById(id).closest('.field-group');
+      if (!getChoice(id)) { group.classList.add('error'); valid = false; }
       else { group.classList.remove('error'); }
     });
     return valid;
@@ -727,39 +621,20 @@
       clientCompany: val('rq_company'),
       clientAddress: val('rq_address'),
 
-      /* About the build */
+      /* About you */
+      experience: val('rq_experience'),
       intendedUse: val('rq_intendedUse'),
+      mainGoal: val('rq_mainGoal'),
+
+      /* Budget & timing */
       budget: val('rq_budget'),
-      timeline: val('rq_timeline'),
+      timeline: getChoice('rq_timeline'),
       numSims: val('rq_numSims'),
+      fulfillment: val('rq_fulfillment'),
 
-      /* Cockpit & Seating */
-      chassis: val('rq_chassis'),
-      monitorMount: val('rq_monitorMount'),
-      seatPrefs: val('rq_seatPrefs'),
-
-      /* Controls */
-      wheelMotor: val('rq_wheelMotor'),
-      steeringWheel: val('rq_steeringWheel'),
-      pedals: val('rq_pedals'),
-      shifter: val('rq_shifter'),
-      handbrake: val('rq_handbrake'),
-      buttonBox: val('rq_buttonBox'),
-
-      /* Display */
-      screenOption: val('rq_screenOption'),
-      vr: val('rq_vr'),
-      pcPrefs: val('rq_pcPrefs'),
-
-      /* Immersion */
-      haptics: getTriValue('rq_haptics'),
-      motion: getTriValue('rq_motion'),
-      audio: val('rq_audio'),
-
-      /* Services */
-      buildService: getTriValue('rq_buildService'),
-      delivery: getTriValue('rq_delivery'),
-      deliveryAddress: val('rq_deliveryAddress'),
+      /* Phone call */
+      wantsCall: getChoice('rq_wantsCall'),
+      bestCallTime: getChoice('rq_wantsCall') === 'yes' ? val('rq_bestCallTime') : '',
 
       /* Notes */
       notes: val('rq_notes'),
@@ -769,7 +644,17 @@
       status: 'new',
       createdAt: new Date().toISOString(),
       source: 'website',
+      formVersion: 2,
     };
+
+    const ready = payload.timeline === 'within-30-days';
+    const wantsCall = payload.wantsCall === 'yes';
+    const priorityLabel = ready && wantsCall ? 'HOT — ready within 30 days, call requested'
+      : ready ? 'READY — within 30 days, no call requested'
+      : wantsCall ? 'EXPLORING — call requested'
+      : 'EXPLORING — no call requested';
+    const expLabels = { 'new': 'Brand new to sim racing', 'casual': 'Casual (controller or entry-level wheel)', 'experienced': 'Experienced sim racer', 'real-world': 'Real-world racing or track experience' };
+    const callTimeLabels = { anytime: 'any time', morning: 'morning', afternoon: 'afternoon' };
 
     try {
       await db.collection('simPipelineQuotes').add(payload);
@@ -778,8 +663,13 @@
       if (typeof emailjs !== 'undefined') {
         emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_NOTIFY_TEMPLATE, {
           to_email: NOTIFY_EMAILS,
-          subject: 'New Simulator Quote Request — ' + payload.clientName,
-          message: 'A new simulator quote request has been submitted from the website.\n\nName: ' + payload.clientName + '\nEmail: ' + payload.clientEmail + '\nPhone: ' + payload.clientPhone + '\nBudget: ' + (payload.budget || 'Not specified') + '\nTimeline: ' + (payload.timeline || 'Not specified') + '\nIntended Use: ' + (payload.intendedUse || 'Not specified') + '\n\nRef: ' + refNumber + '\nTime: ' + new Date().toLocaleString() + '\n\nLog in to your SOP Portal to view the full details.',
+          subject: (ready && wantsCall ? 'HOT LEAD — ' : '') + 'New Simulator Quote Request — ' + payload.clientName,
+          message: 'A new simulator quote request has been submitted from the website.\n\nPriority: ' + priorityLabel
+            + '\nCall requested: ' + (wantsCall ? 'YES — best time: ' + (callTimeLabels[payload.bestCallTime] || 'any time') + ' (Eastern)' : 'No — email only')
+            + '\n\nName: ' + payload.clientName + '\nEmail: ' + payload.clientEmail + '\nPhone: ' + payload.clientPhone + '\nLocation: ' + payload.clientAddress
+            + '\n\nExperience: ' + (expLabels[payload.experience] || payload.experience)
+            + '\nBudget: ' + payload.budget + '\nIntended Use: ' + payload.intendedUse + '\nMain Goal: ' + payload.mainGoal
+            + '\n\nRef: ' + refNumber + '\nTime: ' + new Date().toLocaleString() + '\n\nLog in to your SOP Portal to view the full details.',
           from_name: 'VPS Quote Alerts',
           reply_to: 'sales@velocityprosims.com',
         }).catch(err => console.error('Email notification failed:', err));
@@ -793,10 +683,21 @@
         var card = document.createElement('div');
         card.style.cssText = 'background:rgba(125,194,66,0.10);border:1px solid rgba(125,194,66,0.45);border-radius:16px;padding:32px 24px;text-align:center;';
         var ic = document.createElement('div'); ic.style.cssText='font-size:2.6rem;color:#8FD94E;margin-bottom:10px;line-height:1;'; ic.innerHTML='<i class="fas fa-check-circle"></i>';
-        var hd = document.createElement('div'); hd.textContent='Quote Request Submitted!'; hd.style.cssText="font-family:'Rajdhani',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:1.7rem;color:#fff;";
-        var pp = document.createElement('p'); pp.textContent='Thank you for your interest in a custom Velocity Pro Sims racing simulator. Our team will review your request and get back to you within 1-2 business days.'; pp.style.cssText='color:#A1A1AA;max-width:480px;margin:12px auto 0;line-height:1.55;';
+        var hd = document.createElement('div'); hd.textContent='Request Received!'; hd.style.cssText="font-family:'Rajdhani',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:1.7rem;color:#fff;";
+        var msg = wantsCall
+          ? 'Thank you. One of our simulator experts will call you' + (payload.bestCallTime && payload.bestCallTime !== 'anytime' ? ' in the ' + payload.bestCallTime : '') + ' at the number you gave us. It is a zero-pressure call, just to understand your goals so we can quote properly.'
+          : ready
+            ? 'Thank you. Our team will review your answers and email you the options that fit your goals within 1-2 business days.'
+            : 'Thank you. We will email you some starting points within 1-2 business days. In the meantime, the best way to explore is to look at our complete packages or build your own rig in Sim Studio.';
+        var pp = document.createElement('p'); pp.textContent = msg; pp.style.cssText='color:#A1A1AA;max-width:480px;margin:12px auto 0;line-height:1.55;';
         var rf = document.createElement('div'); rf.textContent='Reference: ' + refNumber; rf.style.cssText='margin-top:14px;color:#8FD94E;font-weight:700;letter-spacing:0.5px;';
-        card.appendChild(ic); card.appendChild(hd); card.appendChild(pp); card.appendChild(rf); ss.appendChild(card);
+        card.appendChild(ic); card.appendChild(hd); card.appendChild(pp); card.appendChild(rf);
+        if (!ready && !wantsCall) {
+          var nl = document.createElement('div'); nl.className = 'next-links';
+          nl.innerHTML = '<a href="https://www.velocityprosims.com/collections/complete-racing-simulator-packages" target="_top">See complete packages</a><a href="https://www.velocityprosims.com/pages/sim-studio" target="_top">Open Sim Studio</a>';
+          card.appendChild(nl);
+        }
+        ss.appendChild(card);
       }
 
     } catch (err) {
@@ -806,18 +707,6 @@
       btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Quote Request';
     }
   }
-
-  /* ── Init tri-state defaults ── */
-  document.querySelectorAll('.tri-state').forEach(ts => {
-    const activeBtn = ts.querySelector('.tri-btn[class*="active-"]');
-    if (activeBtn) {
-      if (activeBtn.classList.contains('active-yes')) ts.dataset.value = 'yes';
-      else if (activeBtn.classList.contains('active-no')) ts.dataset.value = 'no';
-      else ts.dataset.value = 'unsure';
-    } else {
-      ts.dataset.value = 'unsure';
-    }
-  });
 
   /* Clear errors on input */
   document.querySelectorAll('.field-group input, .field-group select, .field-group textarea').forEach(el => {
